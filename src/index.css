@@ -38,7 +38,17 @@
   --font-jetbrains: "JetBrains Mono", monospace;
 }
 
-@layer utilities {
+@layer base {
+  input:not([type=checkbox]) {
+    @apply w-full border border-neutral-700 px-3 py-4 bg-neutral-950
+  }
+
+  label {
+    @apply font-jetbrains font-normal text-xs leading-4 tracking-[0.16em] uppercase inline-block mb-2
+  }
+}
+
+@layer components {
   .preset-1 {
     @apply font-orbitron font-extrabold uppercase text-[72px] leading-20 tracking-[0.04em];
   }
