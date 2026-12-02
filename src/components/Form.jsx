@@ -6,8 +6,10 @@ const Form = () => {
   return (
     <form
       action=""
-      className=" text-neutral-400 px-5 py-8 border border-neutral-700 bg-neutral-900 "
+      className=" text-neutral-400 px-5 py-8 border border-neutral-700 bg-neutral-900 relative"
     >
+      <div className="absolute w-6 h-6 border border-lime-500 bg-transparent left-0 top-0 border-r-0 border-b-0" />
+      <div className="absolute w-6 h-6 border border-lime-500 bg-transparent right-0 bottom-0 border-l-0 border-t-0" />
       <div className="flex justify-between border-b border-neutral-700 pb-6 preset-6">
         <p className="text-neutral-100">new operator</p>
         <p>all required</p>
@@ -43,7 +45,7 @@ const Form = () => {
             <button
               type="button"
               onClick={() => setShowPwd(!showPwd)}
-              className="absolute right-3 top-1/2 -translate-y-1/2"
+              className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer"
             >
               {showPwd ? (
                 <img src="/images/icon-eye.svg" />
@@ -52,7 +54,12 @@ const Form = () => {
               )}
             </button>
           </div>
-          <div>progress bar</div>
+          <div className="flex gap-1 mt-2">
+            <div className="h-1 bg-neutral-700 w-full " />
+            <div className="h-1 bg-neutral-700 w-full " />
+            <div className="h-1 bg-neutral-700 w-full " />
+            <div className="h-1 bg-neutral-700 w-full " />
+          </div>
           <p className="mt-2 preset-7">At least 8 caracters</p>
         </fieldset>
 
@@ -68,7 +75,7 @@ const Form = () => {
             <button
               type="button"
               onClick={() => setShowConfirmPwd(!showConfirmPwd)}
-              className="absolute right-3 top-1/2 -translate-y-1/2"
+              className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer"
             >
               {showConfirmPwd ? (
                 <img src="/images/icon-eye.svg" />
@@ -86,37 +93,18 @@ const Form = () => {
           />
           <span className="preset-5">
             {" "}
-            I accept the{" "}
-            <a
-              href="#"
-              className="underline underline-offset-4 text-lime-500 decoration-dotted decoration-lime-700"
-            >
-              Terms
-            </a>{" "}
-            and{" "}
-            <a
-              href="#"
-              className="underline underline-offset-4 text-lime-500 decoration-dotted decoration-lime-700"
-            >
-              Privacy Policy
-            </a>
-            .
+            I accept the <a href="#">Terms</a> and{" "}
+            <a href="#">Privacy Policy</a>.
           </span>
         </fieldset>
         <button
           type="submit"
-          className="preset-5-bold w-full bg-lime-500 text-neutral-950 text-center py-3 mb-6"
+          className="preset-5-bold w-full bg-lime-500 text-neutral-950 text-center py-3 mb-6 cursor-pointer"
         >
           initialize account
         </button>
         <p className="text-center preset-5">
-          Already an operator ?{" "}
-          <a
-            href="#"
-            className="underline underline-offset-4 text-lime-500 decoration-dotted decoration-lime-700"
-          >
-            Log in
-          </a>
+          Already an operator ? <a href="#">Log in</a>
         </p>
       </div>
     </form>
